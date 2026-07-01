@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free MedSpa Automation Audit — OrionX</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:     #0e0e12;
+    --ink-2:   #3a3a44;
+    --ink-3:   #7a7a88;
+    --surface: #f7f6f2;
+    --card:    #ffffff;
+    --border:  #e4e3de;
+    --gold:    #c9a84c;
+    --gold-lt: #faf3e0;
+    --violet:  #4c3fa0;
+    --violet-lt: #eeecf9;
+    --red:     #c0392b;
+    --red-lt:  #fdecea;
+    --green:   #1a7a4a;
+    --green-lt:#e8f5ee;
+    --amber:   #b8720a;
+    --amber-lt:#fef5e4;
+    --radius:  10px;
+  }
+
+  html { font-size: 15px; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--surface);
+    color: var(--ink);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--ink);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .header-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 48px 32px 44px;
+    position: relative;
+    z-index: 1;
+  }
+  .logo-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+  .logo-mark {
+    width: 34px; height: 34px;
+    background: var(--gold);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 14px; color: var(--ink);
+    letter-spacing: -0.5px;
+  }
+  .logo-name {
+    font-size: 14px; font-weight: 600;
+    color: rgba(255,255,255,0.9);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .header-eyebrow {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+  .header h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(28px, 5vw, 40px);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.18;
+    margin-bottom: 16px;
+  }
+  .header h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .header-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    max-width: 520px;
+    line-height: 1.7;
+  }
+  .header-deco {
+    position: absolute;
+    right: -60px; top: -60px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.12);
+    pointer-events: none;
+  }
+  .header-deco::after {
+    content: '';
+    position: absolute;
+    inset: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.08);
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrap {
+    background: var(--ink);
+    padding: 0 32px 20px;
+  }
+  .progress-inner {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .progress-track {
+    height: 3px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 99px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+  .progress-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    margin-top: 6px;
+    text-align: right;
+  }
+
+  /* ── LAYOUT ── */
+  .main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    margin-bottom: 28px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .section-icon {
+    width: 36px; height: 36px;
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .section-desc {
+    font-size: 12px;
+    color: var(--ink-3);
+    margin-top: 1px;
+  }
+
+  /* ── QUESTION CARD ── */
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 10px;
+  }
+  .q-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+  .q-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 99px;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .tag-r { background: var(--red-lt); color: var(--red); }
+  .tag-a { background: var(--amber-lt); color: var(--amber); }
+  .tag-g { background: var(--green-lt); color: var(--green); }
+  .tag-v { background: var(--violet-lt); color: var(--violet); }
+
+  /* radio options */
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    font-size: 13px;
+    color: var(--ink-2);
+    user-select: none;
+  }
+  .option:hover { border-color: var(--violet); background: var(--violet-lt); }
+  .option input[type="radio"] { display: none; }
+  .option.selected {
+    border-color: var(--violet);
+    background: var(--violet-lt);
+    color: var(--violet);
+    font-weight: 500;
+  }
+  .option-dot {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: border-color 0.15s;
+  }
+  .option.selected .option-dot {
+    border-color: var(--violet);
+    background: var(--violet);
+  }
+  .option.selected .option-dot::after {
+    content: '';
+    width: 6px; height: 6px;
+    background: #fff;
+    border-radius: 50%;
+  }
+
+  /* text input */
+  .text-input {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-family: 'Inter', sans-serif;
+    color: var(--ink);
+    background: var(--card);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .text-input:focus { border-color: var(--violet); }
+  .text-input::placeholder { color: var(--ink-3); }
+
+  /* ── CONTACT SECTION ── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 520px) {
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+  .field-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--ink-3);
+    margin-bottom: 5px;
+  }
+
+  /* ── SUBMIT BTN ── */
+  .submit-wrap { margin-top: 28px; }
+  .btn-submit {
+    width: 100%;
+    background: var(--ink);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    padding: 15px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+    letter-spacing: 0.01em;
+  }
+  .btn-submit:hover { background: #1a1a22; }
+  .btn-submit:active { transform: scale(0.99); }
+  .submit-note {
+    text-align: center;
+    font-size: 11px;
+    color: var(--ink-3);
+    margin-top: 10px;
+  }
+
+  /* ── RESULTS PANEL ── */
+  .results { display: none; }
+  .results.show { display: block; }
+  .audit-form.hide { display: none; }
+
+  .score-hero {
+    background: var(--ink);
+    border-radius: 14px;
+    padding: 36px 32px;
+    text-align: center;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .score-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .score-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+  .score-name {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 22px;
+    color: #fff;
+    margin-bottom: 24px;
+  }
+  .score-ring-wrap {
+    position: relative;
+    width: 130px;
+    height: 130px;
+    margin: 0 auto 20px;
+  }
+  .score-ring-wrap svg { transform: rotate(-90deg); }
+  .score-number {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .score-big {
+    font-size: 34px;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1;
+  }
+  .score-slash { font-size: 13px; color: rgba(255,255,255,0.4); }
+  .score-grade {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 18px;
+    border-radius: 99px;
+    margin-bottom: 10px;
+  }
+  .score-tagline {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    max-width: 380px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* revenue lost banner */
+  .revenue-banner {
+    background: var(--red-lt);
+    border: 1px solid #f5c6c2;
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .revenue-icon { font-size: 24px; flex-shrink: 0; }
+  .revenue-title { font-size: 13px; font-weight: 600; color: var(--red); }
+  .revenue-amount { font-size: 28px; font-weight: 700; color: var(--red); line-height: 1.1; margin: 3px 0; }
+  .revenue-sub { font-size: 12px; color: #8b3a33; }
+
+  /* findings */
+  .findings-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .finding {
+    display: flex;
+    gap: 12px;
+    padding: 13px 16px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    align-items: flex-start;
+  }
+  .finding.critical { background: var(--red-lt); border: 1px solid #f5c6c2; }
+  .finding.warning  { background: var(--amber-lt); border: 1px solid #f7dba0; }
+  .finding.ok       { background: var(--green-lt); border: 1px solid #a8d9be; }
+  .finding-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .finding-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 2px;
+  }
+  .finding.critical .finding-label { color: var(--red); }
+  .finding.warning  .finding-label { color: var(--amber); }
+  .finding.ok       .finding-label { color: var(--green); }
+  .finding-text { font-size: 13px; color: var(--ink-2); line-height: 1.5; }
+
+  /* recommendation cards */
+  .rec-section-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 20px;
+    color: var(--ink);
+    margin: 28px 0 16px;
+    padding-top: 4px;
+  }
+  .rec-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 10px;
+    border-left: 3px solid var(--violet);
+  }
+  .rec-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .rec-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .rec-price {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--green);
+    white-space: nowrap;
+  }
+  .rec-desc { font-size: 12px; color: var(--ink-2); line-height: 1.6; }
+  .rec-impact {
+    margin-top: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-3);
+  }
+  .rec-impact span { color: var(--green); font-weight: 700; }
+
+  /* CTA block */
+  .cta-block {
+    background: var(--ink);
+    border-radius: 14px;
+    padding: 32px;
+    text-align: center;
+    margin-top: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-block::before {
+    content: '';
+    position: absolute;
+    bottom: -40px; right: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.1);
+    pointer-events: none;
+  }
+  .cta-block h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 22px;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+  .cta-block p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 22px;
+    line-height: 1.6;
+    max-width: 380px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .btn-cta {
+    background: var(--gold);
+    color: var(--ink);
+    border: none;
+    border-radius: 8px;
+    padding: 13px 28px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    letter-spacing: 0.02em;
+    transition: opacity 0.15s;
+  }
+  .btn-cta:hover { opacity: 0.9; }
+  .cta-sub { font-size: 11px; color: rgba(255,255,255,0.35); margin-top: 10px; }
+
+  /* orionx footer */
+  .audit-footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .footer-brand {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 600; color: var(--ink-3);
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .footer-note { font-size: 11px; color: var(--ink-3); }
+
+  /* print */
+  @media print {
+    .submit-wrap, .btn-cta, .btn-submit { display: none; }
+    body { background: white; }
+    .header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-deco"></div>
+  <div class="header-inner">
+    <div class="logo-row">
+      <div class="logo-mark">OX</div>
+      <span class="logo-name">OrionX</span>
+    </div>
+    <div class="header-eyebrow">Free — No Strings Attached</div>
+    <h1>Your MedSpa Is Leaking<br><em>Revenue Every Day.</em><br>Let's Find It.</h1>
+    <p class="header-sub">This 3-minute audit scans 7 critical areas of your MedSpa operations and calculates exactly how much revenue your clinic is leaving on the table — and which automations would fix it fastest.</p>
+  </div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-inner">
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-label" id="progressLabel">0 of 18 questions answered</div>
+  </div>
+</div>
+
+<div class="main">
+<div class="audit-form" id="auditForm">
+
+  <!-- CONTACT INFO -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:#f0f0f8">🏥</div>
+      <div>
+        <div class="section-title">Your clinic details</div>
+        <div class="section-desc">So we can personalise your audit report</div>
+      </div>
+    </div>
+    <div class="q-card">
+      <div class="contact-grid">
+        <div>
+          <div class="field-label">Clinic name</div>
+          <input class="text-input" id="clinicName" type="text" placeholder="e.g. Glow MedSpa" />
+        </div>
+        <div>
+          <div class="field-label">Owner / contact name</div>
+          <input class="text-input" id="ownerName" type="text" placeholder="e.g. Sarah Johnson" />
+        </div>
+        <div>
+          <div class="field-label">Email address</div>
+          <input class="text-input" id="ownerEmail" type="email" placeholder="you@clinic.com" />
+        </div>
+        <div>
+          <div class="field-label">Phone (optional)</div>
+          <input class="text-input" id="ownerPhone" type="tel" placeholder="+1 (555) 000-0000" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: LEAD CAPTURE -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:#fdecea">🎯</div>
+      <div>
+        <div class="section-title">Lead capture & response</div>
+        <div class="section-desc">How fast and consistently do you catch new clients?</div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label"><span class="q-tag tag-r">Critical</span>When a new lead contacts you via Instagram DM, website, or Google — how quickly do they get a response?</div>
+      <div class="options" data-q="q1" data-weight="3">
+        <label class="option"><input type="radio" name="q1" value="0"><div class="option-dot"></div>Within minutes — we have someone on it 24/7</label>
+        <label class="option"><input type="radio" name="q1" value="1"><div class="option-dot"></div>Within a few hours during business hours</label>
+        <label class="option"><input type="radio" name="q1" value="2"><div class="option-dot"></div>Same day, but sometimes next day</label>
+        <label class="option"><input type="radio" name="q1" value="3"><div class="option-dot"></div>Honestly, some fall through the cracks</label>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label"><span class="q-tag tag-r">Critical</span>Do you have a system that automatically captures and responds to leads when your front desk is busy or closed?</div>
+      <div class="options" data-q="q2" data-weight="3">
+        <label class="option"><input type="radio" name="q2" value="0"><div class="option-dot"></div>Yes — we have a chatbot or auto-responder running 24/7</label>
+        <label class="option"><input type="radio" name="q2" value="1"><div class="option-dot"></div>We have a basic auto-reply but it doesn't qualify leads</label>
+        <label class="option"><input type="radio" name="q2" value="2"><div class="option-dot"></div>No — leads wait until someone manually replies</label>
+        <label class="option"><input type="radio" name="q2" value="3"><div class="option-dot"></div>No system at all — it's completely manual</label>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label"><span class="q-tag tag-a">Important</span>Roughly how many new enquiries (calls, DMs, form fills) do you receive per week?</div>
+      <div class="options" data-q="q3" data-weight="1">
+        <label class="option"><input type="radio" name="q3" value="0"><div class="option-dot"></div>Fewer than 10</label>
+        <label class="option"><input type="radio" name="q3" value="1"><div class="option-dot"></div>10–25</label>
+        <label class="option"><input type="radio" name="q3" value="2"><div class="option-dot"></div>25–50</label>
+        <label class="option"><input type="radio" name="q3" value="3"><div class="option-dot"></div>50+ per week</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: NO-SHOWS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:#fef5e4">⏰</div>
+      <div>
+        <div class="section-title">No-shows & cancellations</div>
+        <div class="section-desc">Empty chairs are pure revenue loss</div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label"><span class="q-tag tag-r">Critical</span>What's your current no-show / last-minute cancellation rate?</div>
+      <div class="options" data-q="q4" data-weight="3">
+        <label class="option"><input type="radio" name="q4" value="0"><div class="option-dot"></div>Under 5% — we rarely have empty chairs</label>
+        <label class="option"><input type="radio" name="q4" value="1"><div class="option-dot"></div>5–10% — occasional gaps</label>
+        <label class="option"><input type="radio" name="q4" value="2"><div class="option-dot"></div>10–20% — it's a real problem for us</label>
+        <label class="option"><input type="radio" name="q4" value="3"><div class="option-dot"></div>20%+ — we lose multiple bookings every week</label>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label"><span class="q-tag tag-r">Critical</span>Do you send automated appointment reminders before each visit?</div>
+      <div class="options" data-q="q5" data-weight="3">
+        <label class="option"><input type="radio" name="q5" value="0"><div class="option-dot"></div>Yes — SMS + email at 48hr, 24hr, and 2hr before</label>
+        <label class="option"><input type="radio" name="q5" value="1"><div class="option-dot"></div>Yes — one reminder the day before (email or SMS)</label>
+        <label class="option"><input type="radio" name="q5" value="2"><div class="option-dot"></div>Occasionally — staff manually reminds some clients</label>
+        <label class="option"><input type="radio" name="q5" value="3"><div class="option-dot"></div>No reminders — clients are expected to remember</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: RETENTION -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:#e8f5ee">🔄</div>
+      <div>
+        <div class="section-title">Client retention & rebooking</div>
+        <div class="section-desc">Keeping clients is cheaper than finding new ones</div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label"><span class="q-tag tag-r">Critical</span>After a client visits, do you have an automated follow-up sequence to bring them back?</div>
+      <div class="options" data-q="q6" data-weight="3">
+        <label class="option"><input type="radio" name="q6" value="0"><div class="option-dot"></div>Yes — we have an automated thank-you + rebooking flow</label>
+        <label class="option"><input type="radio" name="q6" value="1"><div class="option-dot"></div>We send a manual thank-you sometimes</label>
+        <label class="option"><input type="radio" name="q6" value="2"><div class="option-dot"></div>No — we rely on clients booking themselves</label>
+        <label class="option"><input type="radio" name="q6" value="3"><div class="option-dot"></div>No follow-up system at all</label>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label"><span class="q-tag tag-a">Important</span>Do you have a system to re-engage clients who haven't visited in 90+ days?</div>
+      <div class="options" data-q="q7" data-weight="2">
+        <label class="option"><input type="radio" name="q7" value="0"><div class="option-dot"></div>Yes — automated "we miss you" campaign runs on autopilot</label>
+        <label class="option"><input type="radio" name="q7" value="1"><div class="option-dot"></div>We occasionally do manual outreach to lapsed clients</label>
+        <label class="option"><input type="radio" name="q7" value="2"><div class="option-dot"></div>We know who they are but don't reach out</label>
+        <label class="option"><input type="radio" name="q7" value="3"><div class="option-dot"></div>We have no visibility into who's lapsed</label>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label"><span class="q-tag tag-a">Important</span>What percentage of first-time clients book a second appointment?</div>
+      <div class="options" data-q="q8" data-weight="2">
+        <label class="option"><input type="radio" name="q8" value="0"><div class="option-dot"></div>60%+ — strong rebooking rate</label>
+        <label class="option"><input type="radio" name="q8" value="1"><div class="option-dot"></div>40–60%</label>
+        <label class="option"><input type="radio" name="q8" value="2"><div class="option-dot"></div>20–40%</label>
+        <label class="option"><input type="radio" name="q8" value="3"><div class="option-dot"></div>Under 20% — most only visit once</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: REVIEWS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:#fffbea">⭐</div>
+      <div>
+        <div class="section-title">Google reviews & reputation</div>
+        <div class="section-desc">79% of clients check reviews before booking</div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label"><span class="q-tag tag-a">Important</span>How many Google reviews does your clinic currently have?</div>
+      <div class="options" data-q="q9" data-weight="2">
+        <label class="option"><input type="radio" name="q9" value="0"><div class="option-dot"></div>200+ reviews — we're well established online</label>
+        <label class="option"><input type="radio" name="q9" value="1"><div class="option-dot"></div>50–200 reviews</label>
+        <label class="option"><input type="radio" name="q9" value="2"><div class="option-dot"></div>10–50 reviews</label>
+        <label class="option"><input type="radio" name="q9" value="3"><div class="option-dot"></div>Under 10 — reviews are a weak spot for us</label>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label"><span class="q-tag tag-a">Important</span>Do you automatically request Google reviews after every appointment?</div>
+      <div class="options" data-q="q10" data-weight="2">
+        <label class="option"><input type="radio" name="q10" value="0"><div class="option-dot"></div>Yes — automated SMS/email with direct review link goes out the same day</label>
+        <label class="option"><input type="radio" name="q10" value="1"><div class="option-dot"></div>Staff occasionally asks verbally</label>
+        <label class="option"><input type="radio" name="q10" value="2"><div class="option-dot"></div>We ask on a card or receipt but rarely</label>
+        <label class="option"><input type="radio" name="q10" value="3"><div class="option-dot"></div>No review request system — we just hope people leave one</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: MEMBERSHIPS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:#eeecf9">💳</div>
+      <div>
+        <div class="section-title">Memberships & recurring revenue</div>
+        <div class="section-desc">The fastest-growing revenue model in MedSpas (up 13% in 2025)</div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label"><span class="q-tag tag-a">Important</span>Do you offer memberships or treatment packages to clients?</div>
+      <div class="options" data-q="q11" data-weight="2">
+        <label class="option"><input type="radio" name="q11" value="0"><div class="option-dot"></div>Yes — we have a thriving membership programme</label>
+        <label class="option"><input type="radio" name="q11" value="1"><div class="option-dot"></div>Yes — we offer packages but don't push them enough</label>
+        <label class="option"><input type="radio" name="q11" value="2"><div class="option-dot"></div>We're thinking about it but haven't launched yet</label>
+        <label class="option"><input type="radio" name="q11" value="3"><div class="option-dot"></div>No — we're purely transactional, pay-per-visit</label>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label"><span class="q-tag tag-v">Opportunity</span>Do you have an automated upsell flow that pitches memberships to clients post-visit?</div>
+      <div class="options" data-q="q12" data-weight="2">
+        <label class="option"><input type="radio" name="q12" value="0"><div class="option-dot"></div>Yes — automated email/SMS sequence pitches memberships after visits</label>
+        <label class="option"><input type="radio" name="q12" value="1"><div class="option-dot"></div>Staff mentions it verbally sometimes</label>
+        <label class="option"><input type="radio" name="q12" value="2"><div class="option-dot"></div>No system — it's a missed opportunity</label>
+        <label class="option"><input type="radio" name="q12" value="3"><div class="option-dot"></div>We don't have memberships to sell</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 6: ADMIN & OPS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:#e8f0fe">⚙️</div>
+      <div>
+        <div class="section-title">Admin & operations</div>
+        <div class="section-desc">Hours lost to manual work = money burned</div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label"><span class="q-tag tag-a">Important</span>How much time per week does your team spend on manual admin tasks (booking confirmations, intake forms, data entry)?</div>
+      <div class="options" data-q="q13" data-weight="2">
+        <label class="option"><input type="radio" name="q13" value="0"><div class="option-dot"></div>Under 2 hours — almost everything is automated</label>
+        <label class="option"><input type="radio" name="q13" value="1"><div class="option-dot"></div>2–5 hours per week</label>
+        <label class="option"><input type="radio" name="q13" value="2"><div class="option-dot"></div>5–10 hours per week</label>
+        <label class="option"><input type="radio" name="q13" value="3"><div class="option-dot"></div>10+ hours — admin is eating our time</label>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label"><span class="q-tag tag-v">Opportunity</span>Do clients receive digital intake forms and consent documents before their appointment automatically?</div>
+      <div class="options" data-q="q14" data-weight="1">
+        <label class="option"><input type="radio" name="q14" value="0"><div class="option-dot"></div>Yes — automatically sent via email/SMS when they book</label>
+        <label class="option"><input type="radio" name="q14" value="1"><div class="option-dot"></div>We email them manually after booking</label>
+        <label class="option"><input type="radio" name="q14" value="2"><div class="option-dot"></div>They fill in paper forms when they arrive</label>
+        <label class="option"><input type="radio" name="q14" value="3"><div class="option-dot"></div>Forms are informal — we need a better system</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 7: OVERALL -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:#f0f0f8">📊</div>
+      <div>
+        <div class="section-title">Overall tech & awareness</div>
+        <div class="section-desc">Where you are on the automation journey</div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label"><span class="q-tag tag-v">Context</span>What booking software or CRM does your clinic currently use?</div>
+      <div class="options" data-q="q15" data-weight="1">
+        <label class="option"><input type="radio" name="q15" value="0"><div class="option-dot"></div>A full CRM with automation (GoHighLevel, HubSpot, etc.)</label>
+        <label class="option"><input type="radio" name="q15" value="1"><div class="option-dot"></div>A booking tool (Jane App, Mindbody, Acuity, etc.)</label>
+        <label class="option"><input type="radio" name="q15" value="2"><div class="option-dot"></div>Basic tools — spreadsheet + phone calls mostly</label>
+        <label class="option"><input type="radio" name="q15" value="3"><div class="option-dot"></div>No system — everything is manual</label>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label"><span class="q-tag tag-v">Context</span>Roughly how many clients does your clinic serve per month?</div>
+      <div class="options" data-q="q16" data-weight="1">
+        <label class="option"><input type="radio" name="q16" value="0"><div class="option-dot"></div>Under 50 clients/month</label>
+        <label class="option"><input type="radio" name="q16" value="1"><div class="option-dot"></div>50–150 clients/month</label>
+        <label class="option"><input type="radio" name="q16" value="2"><div class="option-dot"></div>150–400 clients/month</label>
+        <label class="option"><input type="radio" name="q16" value="3"><div class="option-dot"></div>400+ clients/month</label>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label"><span class="q-tag tag-v">Context</span>How interested are you in implementing AI automation in the next 30 days?</div>
+      <div class="options" data-q="q17" data-weight="1">
+        <label class="option"><input type="radio" name="q17" value="3"><div class="option-dot"></div>Very — I want to move fast and see results now</label>
+        <label class="option"><input type="radio" name="q17" value="2"><div class="option-dot"></div>Interested — but I want to understand ROI first</label>
+        <label class="option"><input type="radio" name="q17" value="1"><div class="option-dot"></div>Curious — still researching my options</label>
+        <label class="option"><input type="radio" name="q17" value="0"><div class="option-dot"></div>Not sure yet — just exploring</label>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-label"><span class="q-tag tag-v">Context</span>What's the average value of a single client visit at your clinic?</div>
+      <div class="options" data-q="q18" data-weight="1">
+        <label class="option"><input type="radio" name="q18" value="0"><div class="option-dot"></div>Under $100</label>
+        <label class="option"><input type="radio" name="q18" value="1"><div class="option-dot"></div>$100–$250</label>
+        <label class="option"><input type="radio" name="q18" value="2"><div class="option-dot"></div>$250–$500</label>
+        <label class="option"><input type="radio" name="q18" value="3"><div class="option-dot"></div>$500+ per visit</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="submit-wrap">
+    <button class="btn-submit" onclick="generateReport()">Calculate My Revenue Leakage Report →</button>
+    <p class="submit-note">Takes 2 seconds. No spam. Your data stays private.</p>
+  </div>
+
+</div><!-- /audit-form -->
+
+<!-- ─────────────── RESULTS ─────────────── -->
+<div class="results" id="resultsPanel">
+
+  <div class="score-hero">
+    <div class="score-eyebrow">OrionX Automation Audit — Completed</div>
+    <div class="score-name" id="resultClinicName">Your MedSpa</div>
+    <div class="score-ring-wrap">
+      <svg width="130" height="130" viewBox="0 0 130 130">
+        <circle cx="65" cy="65" r="54" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="10"/>
+        <circle cx="65" cy="65" r="54" fill="none" stroke="#c9a84c" stroke-width="10"
+          stroke-dasharray="339.3" stroke-dashoffset="339.3"
+          stroke-linecap="round" id="scoreArc" style="transition:stroke-dashoffset 1.2s ease"/>
+      </svg>
+      <div class="score-number">
+        <div class="score-big" id="scoreNum">0</div>
+        <div class="score-slash">/ 54</div>
+      </div>
+    </div>
+    <div class="score-grade" id="scoreGrade">—</div>
+    <div class="score-tagline" id="scoreTagline"></div>
+  </div>
+
+  <div class="revenue-banner">
+    <div class="revenue-icon">💸</div>
+    <div>
+      <div class="revenue-title">Estimated monthly revenue leakage</div>
+      <div class="revenue-amount" id="revenueLost">$0</div>
+      <div class="revenue-sub" id="revenueSub">Based on your answers and industry averages</div>
+    </div>
+  </div>
+
+  <div class="findings-title">What we found in your audit</div>
+  <div id="findingsList"></div>
+
+  <div class="rec-section-title">Your personalised automation roadmap</div>
+  <div id="recsList"></div>
+
+  <div class="cta-block">
+    <h3>Ready to recover that revenue?</h3>
+    <p>Book a free 20-minute strategy call with OrionX. We'll walk you through exactly which automations to build first — and show you a live demo.</p>
+    <button class="btn-cta" onclick="window.open('https://calendly.com','_blank')">Book My Free Strategy Call →</button>
+    <div class="cta-sub">Mohd Anas · OrionX AI Automation · Free, no-obligation call</div>
+  </div>
+
+  <div class="audit-footer">
+    <div class="footer-brand">
+      <div class="logo-mark" style="width:28px;height:28px;font-size:12px">OX</div>
+      OrionX AI Automation
+    </div>
+    <div class="footer-note">Audit completed <span id="auditDate"></span> · Confidential</div>
+  </div>
+
+</div><!-- /results -->
+</div><!-- /main -->
+
+<script>
+const QUESTIONS = 18;
+let answers = {};
+
+// ── option click ──
+document.querySelectorAll('.options').forEach(group => {
+  group.querySelectorAll('.option').forEach(opt => {
+    opt.addEventListener('click', () => {
+      const name = group.dataset.q;
+      group.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+      answers[name] = parseInt(opt.querySelector('input').value);
+      updateProgress();
+    });
+  });
+});
+
+function updateProgress() {
+  const answered = Object.keys(answers).length;
+  const pct = Math.round((answered / QUESTIONS) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = answered + ' of ' + QUESTIONS + ' questions answered';
+}
+
+// ── score calculation ──
+function calcScore() {
+  const weights = {q1:3,q2:3,q3:1,q4:3,q5:3,q6:3,q7:2,q8:2,q9:2,q10:2,q11:2,q12:2,q13:2,q14:1,q15:1,q16:1,q17:1,q18:1};
+  let total = 0, max = 0;
+  for (let q in weights) {
+    const v = answers[q] || 0;
+    total += v * weights[q];
+    max   += 3  * weights[q];
+  }
+  return { score: total, max };
+}
+
+function getTicketValue() {
+  const map = {0: 75, 1: 175, 2: 350, 3: 600};
+  return map[answers.q18] || 175;
+}
+
+function getMonthlyVolume() {
+  const map = {0: 30, 1: 90, 2: 250, 3: 500};
+  return map[answers.q16] || 90;
+}
+
+function calcRevenueLost() {
+  const ticket = getTicketValue();
+  const vol    = getMonthlyVolume();
+  let lost = 0;
+
+  // Lead leakage: % of leads unanswered
+  const leadScore = (answers.q1 || 0) + (answers.q2 || 0);
+  const leadLeak = [0, 0.03, 0.07, 0.12][Math.min(3, Math.floor(leadScore / 2))];
+  lost += vol * leadLeak * ticket;
+
+  // No-shows
+  const noShowPct = [0.03, 0.07, 0.15, 0.22][answers.q4 || 0];
+  lost += vol * noShowPct * ticket;
+
+  // Retention: lost rebooking
+  const retScore = (answers.q6 || 0) + (answers.q8 || 0);
+  const retLost  = [0, 0.04, 0.09, 0.15][Math.min(3, Math.floor(retScore / 2))];
+  lost += vol * retLost * ticket;
+
+  // Review gap — lost new clients from low reviews
+  const revScore = (answers.q9 || 0) + (answers.q10 || 0);
+  const revLost  = [0, 0.02, 0.05, 0.08][Math.min(3, Math.floor(revScore / 2))];
+  lost += vol * revLost * ticket;
+
+  // Membership upsell gap
+  const memScore = (answers.q11 || 0) + (answers.q12 || 0);
+  const memLost  = [0, 0.02, 0.05, 0.1][Math.min(3, Math.floor(memScore / 2))];
+  lost += vol * memLost * ticket;
+
+  return Math.round(lost / 100) * 100;
+}
+
+function getFindings() {
+  const findings = [];
+  const a = answers;
+
+  // Lead capture
+  if ((a.q1||0) >= 2 || (a.q2||0) >= 2) {
+    findings.push({ type:'critical', icon:'🚨', label:'Lead leakage detected', text:'Your clinic is losing inbound leads because there\'s no system to respond 24/7. Every unanswered DM or call is a potential client booking your competitor.' });
+  } else if ((a.q1||0) == 1 || (a.q2||0) == 1) {
+    findings.push({ type:'warning', icon:'⚠️', label:'Slow lead response', text:'You\'re responding, but not fast enough. Studies show response within 5 minutes is 9× more likely to convert a lead. After 30 mins, conversion drops dramatically.' });
+  } else {
+    findings.push({ type:'ok', icon:'✅', label:'Lead capture is solid', text:'Your 24/7 lead capture and response is working. Focus on other levers.' });
+  }
+
+  // No-shows
+  if ((a.q4||0) >= 2 || (a.q5||0) >= 2) {
+    findings.push({ type:'critical', icon:'🚨', label:'High no-show rate', text:'Empty appointment slots are one of the most painful revenue leaks in a MedSpa. Without a multi-touch automated reminder system, you\'re paying for staff to sit idle.' });
+  } else if ((a.q5||0) == 1) {
+    findings.push({ type:'warning', icon:'⚠️', label:'Reminder system is incomplete', text:'One reminder isn\'t enough. The industry benchmark is 3 touchpoints: 48hr, 24hr, and 2hr before. Adding the missing ones can cut no-shows by an additional 30–40%.' });
+  } else {
+    findings.push({ type:'ok', icon:'✅', label:'No-show rate is under control', text:'Your reminder system is doing its job. Good work here.' });
+  }
+
+  // Retention
+  if ((a.q6||0) >= 2 && (a.q8||0) >= 2) {
+    findings.push({ type:'critical', icon:'🚨', label:'Severe retention gap', text:'Most of your clients visit once and disappear. Without an automated post-visit follow-up sequence, you\'re starting from scratch every month. This is your biggest growth lever.' });
+  } else if ((a.q7||0) >= 2) {
+    findings.push({ type:'warning', icon:'⚠️', label:'Lapsed clients going uncontacted', text:'You have dormant gold in your client list. Clients who haven\'t visited in 90 days can often be reactivated with a single personalised offer — but only if you reach out.' });
+  } else {
+    findings.push({ type:'ok', icon:'✅', label:'Retention flow is working', text:'Your rebooking rate looks healthy. Consider adding a membership upsell to increase LTV further.' });
+  }
+
+  // Reviews
+  if ((a.q9||0) >= 2 || (a.q10||0) >= 2) {
+    findings.push({ type:'critical', icon:'🚨', label:'Review count is hurting you', text:'79% of clients check Google reviews before booking. With a low review count and no system to request them, you\'re invisible to people searching online right now.' });
+  } else if ((a.q10||0) == 1) {
+    findings.push({ type:'warning', icon:'⚠️', label:'Review requests are inconsistent', text:'Asking verbally works when you remember — but automated review requests get 3–5× more responses because they arrive at the perfect moment post-visit.' });
+  } else {
+    findings.push({ type:'ok', icon:'✅', label:'Reviews are in good shape', text:'Strong review count gives you a real competitive edge. Keep the system running.' });
+  }
+
+  // Memberships
+  if ((a.q11||0) >= 2) {
+    findings.push({ type:'warning', icon:'⚠️', label:'Membership revenue untapped', text:'Memberships are the fastest-growing revenue stream in MedSpas (up 13% in 2025). Without a programme or a funnel to pitch one, you\'re leaving predictable recurring revenue on the table.' });
+  }
+
+  // Admin
+  if ((a.q13||0) >= 2) {
+    findings.push({ type:'warning', icon:'⚠️', label:'Admin is eating productive time', text:'10+ hours/week on admin at even $20/hr = $800/mo in hidden labour cost. Automating booking confirmations, intake forms, and follow-ups reclaims that time immediately.' });
+  }
+
+  return findings;
+}
+
+function getRecommendations(score, max) {
+  const a = answers;
+  const recs = [];
+  const pct = score / max;
+
+  if ((a.q1||0) >= 1 || (a.q2||0) >= 2) {
+    recs.push({
+      title: '24/7 AI Lead Capture Bot',
+      price: '+$1,200–$3,000/mo recovered',
+      desc: 'Deploy an AI chatbot on your Instagram, website, and Google — responds to every lead instantly, qualifies them, and books consultations automatically even at 2am.',
+      impact: 'Priority: URGENT · Time to build: 3–5 days',
+    });
+  }
+
+  if ((a.q4||0) >= 1 || (a.q5||0) >= 1) {
+    recs.push({
+      title: 'Multi-touch Appointment Reminder System',
+      price: '+$800–$2,400/mo recovered',
+      desc: 'Automated SMS + email reminders at 48hr, 24hr, and 2hr before every appointment with a one-click confirm/reschedule link. Cuts no-shows by 60–70%.',
+      impact: 'Priority: URGENT · Time to build: 1–2 days',
+    });
+  }
+
+  if ((a.q6||0) >= 1 || (a.q8||0) >= 1) {
+    recs.push({
+      title: 'Post-Visit Retention & Rebooking Flow',
+      price: '+$2,000–$5,000/mo added',
+      desc: 'A 3-message sequence triggered after every visit: thank-you + treatment tips → personalised rebooking offer → lapsed client re-engagement at 90 days.',
+      impact: 'Priority: HIGH · Time to build: 3–4 days',
+    });
+  }
+
+  if ((a.q9||0) >= 1 || (a.q10||0) >= 1) {
+    recs.push({
+      title: 'Automated Google Review Request',
+      price: '+15–20 reviews/month',
+      desc: 'Two hours after every appointment, a personalised SMS or email goes out with a direct Google review link. Simple, frictionless, and runs completely automatically.',
+      impact: 'Priority: HIGH · Time to build: 1 day',
+    });
+  }
+
+  if ((a.q11||0) >= 1 || (a.q12||0) >= 1) {
+    recs.push({
+      title: 'Membership Upsell Funnel',
+      price: '+$150–$300/mo per member',
+      desc: 'A post-visit automated sequence that pitches your membership or package with social proof, urgency, and a one-click sign-up. Turns one-time visitors into recurring revenue.',
+      impact: 'Priority: MEDIUM · Time to build: 4–5 days',
+    });
+  }
+
+  if ((a.q7||0) >= 2) {
+    recs.push({
+      title: 'Lapsed Client Reactivation Campaign',
+      price: '+$1,000–$2,500/mo recovered',
+      desc: 'Automatically identifies clients who haven\'t visited in 90 days and sends a personalised "we miss you" offer sequence. Turns dormant contacts into booked appointments.',
+      impact: 'Priority: MEDIUM · Time to build: 2–3 days',
+    });
+  }
+
+  if (recs.length === 0) {
+    recs.push({
+      title: 'Full-Stack Automation Audit & Optimisation',
+      price: 'Protect $5,000+/mo in current revenue',
+      desc: 'Your systems are working well. The next step is a deeper audit to find optimisation opportunities and ensure your automation stack is bulletproof as you scale.',
+      impact: 'Priority: MAINTENANCE · Time to review: 1 day',
+    });
+  }
+
+  return recs;
+}
+
+// ── report generation ──
+function generateReport() {
+  const { score, max } = calcScore();
+  const revLost = calcRevenueLost();
+  const findings = getFindings();
+  const recs = getRecommendations(score, max);
+
+  const clinicName = document.getElementById('clinicName').value || 'Your MedSpa';
+  const ownerName  = document.getElementById('ownerName').value  || '';
+
+  // hide form, show results
+  document.getElementById('auditForm').classList.add('hide');
+  document.getElementById('resultsPanel').classList.add('show');
+
+  // score display
+  const pct = score / max;
+  let grade, gradeColor, tagline;
+  if (pct < 0.25) {
+    grade = '🔴 High Leakage';
+    gradeColor = 'background:var(--red-lt);color:var(--red)';
+    tagline = 'Your clinic has significant automation gaps. The good news: this means the biggest revenue wins are within reach quickly.';
+  } else if (pct < 0.50) {
+    grade = '🟠 Moderate Leakage';
+    gradeColor = 'background:var(--amber-lt);color:var(--amber)';
+    tagline = 'You have some systems in place but key gaps are costing you every month. Targeted automation would make a fast, measurable difference.';
+  } else if (pct < 0.75) {
+    grade = '🟡 Some Leakage';
+    gradeColor = 'background:var(--gold-lt);color:#8a6a1a';
+    tagline = 'You\'re doing better than most MedSpas. A few strategic automations would push you into the top tier of efficient, high-retention clinics.';
+  } else {
+    grade = '🟢 Well Optimised';
+    gradeColor = 'background:var(--green-lt);color:var(--green)';
+    tagline = 'You\'re ahead of the curve. The focus now is protecting and scaling what\'s working — and finding the final leaks.';
+  }
+
+  document.getElementById('resultClinicName').textContent = clinicName;
+  document.getElementById('scoreGrade').textContent = grade;
+  document.getElementById('scoreGrade').style.cssText = gradeColor + ';padding:5px 18px;border-radius:99px;font-size:13px;font-weight:700;display:inline-block';
+  document.getElementById('scoreTagline').textContent = ownerName ? ownerName + ', ' + tagline.charAt(0).toLowerCase() + tagline.slice(1) : tagline;
+  document.getElementById('revenueLost').textContent = '$' + revLost.toLocaleString();
+  document.getElementById('revenueSub').textContent = 'Based on ' + getMonthlyVolume() + ' clients/month at $' + getTicketValue() + ' avg ticket · industry benchmark calculations';
+  document.getElementById('auditDate').textContent = new Date().toLocaleDateString('en-US', {year:'numeric',month:'long',day:'numeric'});
+
+  // animate score
+  setTimeout(() => {
+    document.getElementById('scoreNum').textContent = score;
+    const circ = 2 * Math.PI * 54;
+    const offset = circ * (1 - score / max);
+    document.getElementById('scoreArc').style.strokeDashoffset = offset;
+  }, 200);
+
+  // findings
+  const fl = document.getElementById('findingsList');
+  fl.innerHTML = findings.map(f => `
+    <div class="finding ${f.type}">
+      <div class="finding-icon">${f.icon}</div>
+      <div>
+        <div class="finding-label">${f.label}</div>
+        <div class="finding-text">${f.text}</div>
+      </div>
+    </div>`).join('');
+
+  // recs
+  const rl = document.getElementById('recsList');
+  rl.innerHTML = recs.map(r => `
+    <div class="rec-card">
+      <div class="rec-header">
+        <div class="rec-title">${r.title}</div>
+        <div class="rec-price">${r.price}</div>
+      </div>
+      <div class="rec-desc">${r.desc}</div>
+      <div class="rec-impact">⚡ ${r.impact}</div>
+    </div>`).join('');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// set today's date
+document.getElementById('auditDate').textContent = new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+</script>
+</body>
+</html>
